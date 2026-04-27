@@ -14,7 +14,24 @@
 </head>
 
 <body style="background: #222;">
-      <div id="cr-stage" style="cursor: crosshair; margin: 50px auto;"></div>
+	<div id="focus-trap" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;"></div>
+    <div id="cr-stage" style="cursor: crosshair; margin: 50px auto;"></div>
 </body>
+
+<script type="text/javascript">
+  // Helps ensure the game window can regain focus in the itch.io iframe
+  var trap = document.getElementById('focus-trap');
+
+  trap.addEventListener('mousedown', function() {
+    window.focus();
+    trap.style.display = 'none';
+  });
+
+  window.addEventListener('blur', function() {
+    trap.style.display = 'block';
+  });
+
+  window.focus();
+</script>
 
 </html>

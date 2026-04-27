@@ -1,4 +1,12 @@
 $(document).ready(function(){
+
+    window.addEventListener('keydown', (e) => {
+    const scrollKeys = [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+    if (scrollKeys.includes(e.key)) {
+        e.preventDefault();
+    }
+    }, { passive: false });
+
     var game_width = 853;
     var game_height = 480;
     Crafty.init(game_width,game_height);
